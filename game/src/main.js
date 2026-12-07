@@ -136,6 +136,11 @@ function update(dt) {
     }
   } else {
     if (state.surveyTarget) {
+      // A survey in progress was broken (drifted out of range or too fast):
+      // say so, so the vanishing progress ring is not a mystery.
+      if (state.surveyTarget.surveyProgress > 0.15) {
+        logLine(state, `SURVEI BATAL — ${state.surveyTarget.name}: kapal menjauh / terlalu cepat, tahan posisi pelan`);
+      }
       state.surveyTarget.surveyProgress = 0;
       state.surveyTarget = null;
     }
